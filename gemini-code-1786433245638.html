@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Suku Cadang - PT Tanindo Intertraco</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bisi-red: #d32f2f;
+      --bisi-orange: #ea580c;
+      --bisi-green: #15803d;
+      --bisi-dark: #18181b;
+      
+      --bg-main: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-dark: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background-color: var(--bg-main); color: var(--text-main); -webkit-font-smoothing: antialiased; }
+
+    .top-bar {
+      background-color: var(--bisi-dark);
+      color: #9ca3af;
+      font-size: 11px;
+      padding: 8px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid var(--bisi-orange);
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+    }
+    .header-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .brand-group { display: flex; align-items: center; gap: 20px; }
+    
+    .header-logo { height: 52px; width: auto; object-fit: contain; }
+    .brand-divider { width: 1px; height: 40px; background-color: var(--border-dark); }
+    .company-title h1 { font-size: 18px; font-weight: 800; color: var(--bisi-dark); line-height: 1.2; letter-spacing: 0.5px; }
+    .company-title p { font-size: 11px; color: var(--bisi-red); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+
+    .hero-banner {
+      width: 100%;
+      background: #ffffff;
+      border-bottom: 4px solid var(--bisi-red);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    /* 1. Hilangkan padding di dalam container banner */
+.hero-banner-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0; /* Ubah dari 12px 32px menjadi 0 agar pas di tepi */
+  display: flex;
+  justify-content: center;
+}
+
+/* 2. Ubah object-fit dan sesuaikan tinggi gambar */
+.banner-img {
+  width: 100%;
+  height: auto; /* Mengikuti rasio asli gambar tanpa memaksa batas tinggi */
+  max-height: 100%; /* Menghilangkan ruang kosong */
+  object-fit: cover; /* Mengisi seluruh area tanpa menyisakan celah putih */
+  border-radius: 0; /* Dibuat 0 agar menyatu rapi dengan garis border */
+  display: block; /* Menghilangkan celah bawaan inline image */
+}
+
+/* 3. Atur jarak rapat ke area konten di bawahnya */
+.main-container {
+  max-width: 1320px;
+  margin: 16px auto; /* Ubah nilai 24px menjadi 16px atau 12px sesuai selera */
+  padding: 0 32px;
+}
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 8px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .search-wrapper { flex: 1; min-width: 280px; }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-dark);
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      background: #ffffff;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus {
+      border-color: var(--bisi-orange);
+      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.1);
+    }
+
+    .btn-primary {
+      background: var(--bisi-green);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #166534; }
+
+    .filter-section { margin-bottom: 20px; }
+    .filter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .filter-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; }
+    
+    .btn-text-manage {
+      background: none;
+      border: none;
+      color: var(--bisi-orange);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .unit-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--border-dark); color: var(--text-main); }
+    .tab-btn.active {
+      background: var(--bisi-dark);
+      color: white;
+      border-color: var(--bisi-dark);
+    }
+
+    /* Kategori Bar & Dropdown Menu */
+    .category-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      align-items: center;
+    }
+    .cat-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cat-btn:hover { color: var(--text-main); background: #e2e8f0; }
+    .cat-btn.active {
+      background: var(--surface);
+      color: var(--bisi-dark);
+      border-color: var(--border-dark);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .cat-select-dropdown {
+      background: var(--surface);
+      border: 1px solid var(--border-dark);
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Catalog Grid Layout */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      border-color: var(--border-dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .card-img-holder {
+      height: 160px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .card-img-holder img { width: 100%; height: 100%; object-fit: cover; }
+    .no-img { font-size: 11px; font-weight: 600; color: #94a3b8; letter-spacing: 0.5px; }
+
+    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+    
+    .tags-wrapper { display: flex; gap: 4px; margin-bottom: 8px; flex-wrap: wrap; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .badge-unit { color: var(--bisi-red); background: #fef2f2; border: 1px solid #fecaca; }
+    .badge-cat { color: #334155; background: #f1f5f9; border: 1px solid #e2e8f0; }
+
+    .part-title { font-size: 14px; font-weight: 700; color: var(--bisi-dark); margin-bottom: 8px; line-height: 1.3; }
+    .part-meta { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px; }
+    .part-meta span { color: var(--text-main); font-weight: 600; }
+    
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .stock-tag { font-weight: 700; }
+    .in-stock { color: var(--bisi-green); }
+    .out-stock { color: var(--bisi-red); }
+
+    /* Modal Form UI */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-box {
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-box h3 { font-size: 16px; font-weight: 700; color: var(--bisi-dark); margin-bottom: 16px; }
+    .form-item { margin-bottom: 12px; }
+    .form-item label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; }
+    .form-item input, .form-item select {
+      width: 100%; padding: 8px 12px; border: 1px solid var(--border-dark); border-radius: 6px; font-size: 13px; outline: none;
+    }
+    .modal-btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+    .btn-sec { background: #f1f5f9; color: var(--text-main); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; padding: 4px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; cursor: pointer; }
+
+    /* List Management UI */
+    .item-manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .item-manage-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .item-manage-row input { flex: 1; padding: 6px 10px; font-size: 12px; border: 1px solid var(--border-dark); border-radius: 4px; }
+
+    .state-message {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 48px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border-dark);
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <span>SYSTEM INTEGRATION — PT TANINDO INTERTRACO</span>
+    <span>BISIMACHINERY.COM</span>
+  </div>
+
+  <!-- Header Section -->
+  <header>
+    <div class="header-container">
+      <div class="brand-group">
+        <img src="logo-bisi.png" alt="BISI Agriculture Machinery" class="header-logo" onerror="this.src='https://bisimachinery.com/wp-content/uploads/2024/09/Logo-BISI-Agriculture-Machinery.png'">
+        <div class="brand-divider"></div>
+        <div class="company-title">
+          <h1>PT TANINDO INTERTRACO</h1>
+          <p>Katalog Sparepart Alsintan BISI</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Header -->
+  <section class="hero-banner">
+    <div class="hero-banner-container">
+      <img src="header-banner.jpg" alt="Lovol BISI Niskala Forta Brando Machinery" class="banner-img" onerror="this.style.display='none'">
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    
+    <!-- Controls Panel -->
+    <div class="controls-panel">
+      <div class="search-wrapper">
+        <input type="text" id="searchBox" class="search-input" onkeyup="filterData()" placeholder="Cari berdasarkan Nama Sparepart, Part Number, atau SKU...">
+      </div>
+      <button class="btn-primary" onclick="openModal('uploadModal')">+ Tambah Item</button>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+      <div class="filter-header">
+        <div class="filter-label">Model Unit:</div>
+        <button class="btn-text-manage" onclick="openModal('manageUnitModal')">+ Edit / Kelola Unit</button>
+      </div>
+      <div class="unit-tabs" id="unitTabsContainer">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="filter-header" style="margin-top: 12px;">
+        <div class="filter-label">Kategori Komponen:</div>
+        <button class="btn-text-manage" onclick="openModal('manageCatModal')">+ Edit / Kelola Kategori</button>
+      </div>
+      <div class="category-bar" id="categoryBarContainer">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- Catalog Grid -->
+    <div class="catalog-grid" id="catalogGrid">
+      <div class="state-message">Memuat data dari server Google Sheets...</div>
+    </div>
+
+  </main>
+
+  <!-- Modal Form Input Item Baru -->
+  <div class="modal-backdrop" id="uploadModal">
+    <div class="modal-box">
+      <h3>Tambah Item Sparepart Baru</h3>
+      <form id="partForm" onsubmit="addManualItem(event)">
+        <div class="form-item">
+          <label>Model Unit</label>
+          <select id="inUnit" required></select>
+        </div>
+        <div class="form-item">
+          <label>Kategori Komponen</label>
+          <select id="inCategory" required></select>
+        </div>
+        <div class="form-item">
+          <label>Nama Sparepart</label>
+          <input type="text" id="inName" required placeholder="Contoh: Bearing 6205-2RS">
+        </div>
+        <div class="form-item">
+          <label>Part Number</label>
+          <input type="text" id="inPartNo" required placeholder="Contoh: 0102-30491">
+        </div>
+        <div class="form-item">
+          <label>SKU</label>
+          <input type="text" id="inSKU" required placeholder="Contoh: SKU-102-01">
+        </div>
+        <div class="form-item">
+          <label>Jumlah Stok Available</label>
+          <input type="number" id="inStock" required min="0" placeholder="0">
+        </div>
+        <div class="modal-btns">
+          <button type="button" class="btn-sec" onclick="closeModal('uploadModal')">Batal</button>
+          <button type="submit" class="btn-primary">Simpan Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Kelola Unit -->
+  <div class="modal-backdrop" id="manageUnitModal">
+    <div class="modal-box">
+      <h3>Kelola Model Unit</h3>
+      <div class="item-manage-list" id="unitManageList"></div>
+      <button type="button" class="btn-sec" style="width:100%; margin-bottom:12px;" onclick="addUnitField()">+ Tambah Unit Baru</button>
+      <div class="modal-btns">
+        <button type="button" class="btn-sec" onclick="closeModal('manageUnitModal')">Tutup</button>
+        <button type="button" class="btn-primary" onclick="saveUnits()">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kelola Kategori -->
+  <div class="modal-backdrop" id="manageCatModal">
+    <div class="modal-box">
+      <h3>Kelola Kategori Komponen</h3>
+      <div class="item-manage-list" id="catManageList"></div>
+      <button type="button" class="btn-sec" style="width:100%; margin-bottom:12px;" onclick="addCategoryField()">+ Tambah Kategori Baru</button>
+      <div class="modal-btns">
+        <button type="button" class="btn-sec" onclick="closeModal('manageCatModal')">Tutup</button>
+        <button type="button" class="btn-primary" onclick="saveCategories()">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ.../pub?output=csv';
+
+    // Master list data unit & kategori awal
+    let unitsList = [
+      "BISI NISKALA 102",
+      "BISI BRANDO",
+      "BISI FORTA",
+      "TRANSPLANTER SINOMACH"
+    ];
+
+    let categoriesList = [
+      "Engine", "Gearbox", "Thresher", "Bearing", 
+      "Seal", "Bolt", "Hydraulic", "Undercarriage"
+    ];
+
+    const VISIBLE_CAT_LIMIT = 3; // Menampilkan 3 kategori utama, sisanya di dropdown
+
+    let sparepartData = [];
+    let currentUnitFilter = 'ALL';
+    let currentCategoryFilter = 'ALL';
+
+    function parseCSV(text) {
+      if (!text || text.trim() === '') return [];
+      const lines = text.trim().split(/\r\n|\n/);
+      if (lines.length < 2) return [];
+      
+      const headers = lines[0].split(',').map(h => h.trim().toLowerCase().replace(/^["']|["']$/g, ''));
+      
+      return lines.slice(1).map(line => {
+        const values = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(v => v.trim().replace(/^["']|["']$/g, ''));
+        let obj = {};
+        headers.forEach((h, i) => obj[h] = values[i] || '');
+        return obj;
+      });
+    }
+
+    async function loadSheetData() {
+      const grid = document.getElementById('catalogGrid');
+      grid.innerHTML = `<div class="state-message">Memuat data dari server Google Sheets...</div>`;
+
+      try {
+        const res = await fetch(CSV_URL);
+        if (!res.ok) throw new Error('Network status: ' + res.status);
+        
+        const csvText = await res.text();
+        const parsed = parseCSV(csvText);
+        
+        sparepartData = parsed.map(item => ({
+          unit: item.unit || 'Lainnya',
+          category: item.category || 'General',
+          name: item.name || 'Tanpa Nama',
+          partNo: item.partno || '-',
+          sku: item.sku || '-',
+          stock: parseInt(item.stock, 10) || 0,
+          img: item.imageurl || ''
+        }));
+        
+        renderFilters();
+        renderCatalog();
+      } catch (err) {
+        console.error('Data Loading Error:', err);
+        grid.innerHTML = `
+          <div class="state-message">
+            Gagal menghubungkan ke data Google Sheets. Silakan periksa jaringan Anda atau URL CSV.
+            <br>
+            <button class="btn-sec" onclick="loadSheetData()" style="margin-top: 12px;">Coba Lagi</button>
+          </div>`;
+        renderFilters();
+      }
+    }
+
+    function renderFilters() {
+      // 1. Render Unit Tabs
+      const unitContainer = document.getElementById('unitTabsContainer');
+      let unitHtml = `<button class="tab-btn ${currentUnitFilter === 'ALL' ? 'active' : ''}" onclick="setUnitFilter('ALL', this)">Semua Unit</button>`;
+      
+      unitsList.forEach(u => {
+        const activeClass = currentUnitFilter === u ? 'active' : '';
+        unitHtml += `<button class="tab-btn ${activeClass}" onclick="setUnitFilter('${u}', this)">${u}</button>`;
+      });
+      unitContainer.innerHTML = unitHtml;
+
+      // 2. Render Kategori (Tampilkan beberapa & sisanya ke dropdown)
+      const catContainer = document.getElementById('categoryBarContainer');
+      let catHtml = `<button class="cat-btn ${currentCategoryFilter === 'ALL' ? 'active' : ''}" onclick="setCategoryFilter('ALL', this)">Semua Kategori</button>`;
+      
+      const visibleCats = categoriesList.slice(0, VISIBLE_CAT_LIMIT);
+      const dropdownCats = categoriesList.slice(VISIBLE_CAT_LIMIT);
+
+      visibleCats.forEach(c => {
+        const activeClass = currentCategoryFilter === c ? 'active' : '';
+        catHtml += `<button class="cat-btn ${activeClass}" onclick="setCategoryFilter('${c}', this)">${c}</button>`;
+      });
+
+      if (dropdownCats.length > 0) {
+        const isDropdownSelected = dropdownCats.includes(currentCategoryFilter);
+        catHtml += `<select class="cat-select-dropdown" onchange="setCategoryFilter(this.value, null)">`;
+        catHtml += `<option value="" ${!isDropdownSelected ? 'selected' : ''} disabled>Kategori Lainnya (${dropdownCats.length})...</option>`;
+        
+        dropdownCats.forEach(c => {
+          const selected = currentCategoryFilter === c ? 'selected' : '';
+          catHtml += `<option value="${c}" ${selected}>${c}</option>`;
+        });
+        
+        catHtml += `</select>`;
+      }
+
+      catContainer.innerHTML = catHtml;
+
+      // 3. Update pilihan modal form
+      const inUnitSelect = document.getElementById('inUnit');
+      const inCatSelect = document.getElementById('inCategory');
+
+      inUnitSelect.innerHTML = unitsList.map(u => `<option value="${u}">${u}</option>`).join('');
+      inCatSelect.innerHTML = categoriesList.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      grid.innerHTML = '';
+
+      const searchKeyword = document.getElementById('searchBox').value.toLowerCase().trim();
+
+      const filtered = sparepartData.filter(item => {
+        const matchUnit = (currentUnitFilter === 'ALL' || item.unit.toUpperCase() === currentUnitFilter.toUpperCase());
+        const matchCategory = (currentCategoryFilter === 'ALL' || item.category.toLowerCase().includes(currentCategoryFilter.toLowerCase()));
+        const matchSearch = searchKeyword === '' || 
+                            item.name.toLowerCase().includes(searchKeyword) ||
+                            item.partNo.toLowerCase().includes(searchKeyword) ||
+                            item.sku.toLowerCase().includes(searchKeyword);
+        
+        return matchUnit && matchCategory && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="state-message">Tidak ada suku cadang yang sesuai dengan kriteria pencarian.</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const isStockReady = item.stock > 0;
+        const imgHtml = item.img 
+          ? `<img src="${item.img}" alt="${item.name}" onerror="this.onerror=null; this.parentNode.innerHTML='<span class=\"no-img\">NO IMAGE</span>'">` 
+          : `<span class="no-img">NO IMAGE</span>`;
+
+        grid.innerHTML += `
+          <div class="card">
+            <div class="card-img-holder">${imgHtml}</div>
+            <div class="card-body">
+              <div class="tags-wrapper">
+                <span class="badge badge-unit">${item.unit}</span>
+                <span class="badge badge-cat">${item.category}</span>
+              </div>
+              <div class="part-title">${item.name}</div>
+              <div class="part-meta">
+                Part No: <span>${item.partNo}</span><br>
+                SKU: <span>${item.sku}</span>
+              </div>
+              <div class="card-footer">
+                <span style="color: var(--text-muted)">Ketersediaan</span>
+                <span class="stock-tag ${isStockReady ? 'in-stock' : 'out-stock'}">
+                  ${isStockReady ? item.stock + ' Unit' : 'Stok Habis'}
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function setUnitFilter(unit, btn) {
+      currentUnitFilter = unit;
+      renderFilters();
+      renderCatalog();
+    }
+
+    function setCategoryFilter(category, btn) {
+      if (!category) return;
+      currentCategoryFilter = category;
+      renderFilters();
+      renderCatalog();
+    }
+
+    function filterData() { renderCatalog(); }
+
+    function openModal(id) {
+      if (id === 'manageUnitModal') populateUnitManageList();
+      if (id === 'manageCatModal') populateCatManageList();
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    /* Modal Management Unit Handlers */
+    function populateUnitManageList() {
+      const container = document.getElementById('unitManageList');
+      container.innerHTML = unitsList.map((u, i) => `
+        <div class="item-manage-row">
+          <input type="text" value="${u}" class="manage-unit-input">
+          <button class="btn-danger" onclick="this.parentElement.remove()">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    function addUnitField() {
+      const container = document.getElementById('unitManageList');
+      const div = document.createElement('div');
+      div.className = 'item-manage-row';
+      div.innerHTML = `
+        <input type="text" value="" placeholder="Nama Unit Baru..." class="manage-unit-input">
+        <button class="btn-danger" onclick="this.parentElement.remove()">Hapus</button>
+      `;
+      container.appendChild(div);
+    }
+
+    function saveUnits() {
+      const inputs = document.querySelectorAll('.manage-unit-input');
+      const newList = [];
+      inputs.forEach(inp => {
+        const val = inp.value.trim();
+        if (val) newList.push(val);
+      });
+      unitsList = newList;
+      if (!unitsList.includes(currentUnitFilter)) currentUnitFilter = 'ALL';
+      renderFilters();
+      renderCatalog();
+      closeModal('manageUnitModal');
+    }
+
+    /* Modal Management Category Handlers */
+    function populateCatManageList() {
+      const container = document.getElementById('catManageList');
+      container.innerHTML = categoriesList.map((c, i) => `
+        <div class="item-manage-row">
+          <input type="text" value="${c}" class="manage-cat-input">
+          <button class="btn-danger" onclick="this.parentElement.remove()">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    function addCategoryField() {
+      const container = document.getElementById('catManageList');
+      const div = document.createElement('div');
+      div.className = 'item-manage-row';
+      div.innerHTML = `
+        <input type="text" value="" placeholder="Nama Kategori Baru..." class="manage-cat-input">
+        <button class="btn-danger" onclick="this.parentElement.remove()">Hapus</button>
+      `;
+      container.appendChild(div);
+    }
+
+    function saveCategories() {
+      const inputs = document.querySelectorAll('.manage-cat-input');
+      const newList = [];
+      inputs.forEach(inp => {
+        const val = inp.value.trim();
+        if (val) newList.push(val);
+      });
+      categoriesList = newList;
+      if (!categoriesList.includes(currentCategoryFilter)) currentCategoryFilter = 'ALL';
+      renderFilters();
+      renderCatalog();
+      closeModal('manageCatModal');
+    }
+
+    function addManualItem(e) {
+      e.preventDefault();
+      const newItem = {
+        unit: document.getElementById('inUnit').value,
+        category: document.getElementById('inCategory').value,
+        name: document.getElementById('inName').value,
+        partNo: document.getElementById('inPartNo').value,
+        sku: document.getElementById('inSKU').value,
+        stock: parseInt(document.getElementById('inStock').value, 10) || 0,
+        img: ''
+      };
+      sparepartData.unshift(newItem);
+      renderCatalog();
+      closeModal('uploadModal');
+      document.getElementById('partForm').reset();
+    }
+
+    loadSheetData();
+  </script>
+</body>
+</html>
